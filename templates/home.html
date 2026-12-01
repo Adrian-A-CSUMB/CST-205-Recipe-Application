@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <nav class="navigation_bar">
+
+    </nav>
+    <div class="container">
+        <div class="header">
+            <img src="{{ url_for('static', filename='images/home_page_icon_01.png')}}">
+            <h1>Recipe Application</h1>
+            <p>New recipes for you to try are a search away!</p>
+        </div>
+        <div class="interactive">
+            <button>
+                <a href="{{ url_for('login') }}" class="login-link"> Login </a>
+            </button>
+        </div>
+    </div>
+    <div class="credits">
+        <p> Collaborators: Athena Burciaga, Adrian Alonso, Rigoberto Rayon, Nico Sabal</p>
+    </div>
+</body>
+</html>
