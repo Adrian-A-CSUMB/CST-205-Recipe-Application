@@ -7,14 +7,17 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 </head>
 <body>
-    <nav class="navigation_bar">
-
-    </nav>
+    <div class="icon">
+        <img src="{{ url_for('static', filename='images/home_page_icon_01.png')}}">
+    </div>
     <div class="container">
-        <div class="header">
-            <img src="{{ url_for('static', filename='images/home_page_icon_01.png')}}">
-            <h1>Recipe Application</h1>
-            <p>New recipes for you to try are a search away!</p>
+        <div class="information">
+            <div class="label">
+                <h1>Find Recipes</h1>
+            </div>
+            <div class="description">
+                <p>New recipes for you to try are a search away!</p>
+            </div>
         </div>
         <div class="interactive">
             <button>

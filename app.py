@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
-app.config['KEY'] = 'team_01'
+app.config['SECRET_KEY'] = 'team_01'
 
 @app.route("/")
 def home():
@@ -9,7 +9,7 @@ def home():
 
 @app.route("/login")
 def login():
-    pass
+    return render_template("login.html")
 
 @app.route("/api/items")
 def get_items():
