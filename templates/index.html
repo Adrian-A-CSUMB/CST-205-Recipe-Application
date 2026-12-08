@@ -4,31 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipe Finder</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="icon">
-        <img src="{{ url_for('static', filename='images/home_page_icon_01.png')}}">
-    </div>
-    <div class="container">
-        <div class="information">
-            <div class="label">
-                <h1>Find Recipes</h1>
-            </div>
-            <div class="description">
-                <p>New recipes for you to try are a search away!</p>
-            </div>
-        </div>
-        <div class="interactive">
-            <button>
-                <a href="{{ url_for('login') }}" class="login-link"> Login </a>
-            </button>
-        </div>
-    </div>
-    <div class="credits">
-        <p> Collaborators: Athena Burciaga, Adrian Alonso, Rigoberto Rayon, Nico Sabal</p>
-    </div>
-
     <main class="container">
         <h1>Recipe Finder</h1>
 
@@ -122,22 +100,3 @@
     </script>
 </body>
 </html>
-
-
-
-<!--
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <div class="container">
-        <h1>test</h1>
-    </div>
-</body>
-</html>
--->

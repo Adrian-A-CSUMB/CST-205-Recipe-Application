@@ -10,7 +10,15 @@ THEMEALDB_URL = "https://www.themealdb.com/api/json/v1/1"
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home.html")
+
+@app.route('/login')
+def login():
+    return render_template("login.html")
+
+@app.route('/search')
+def search():
+    return render_template('index.html')
 
 
 @app.route("/api/meals")
@@ -47,21 +55,3 @@ def get_random_meal():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
-
-#from flask import Flask, jsonify, render_template
-
-#app = Flask(__name__)
-
-#@app.route("/")
-#def home():
- #   return render_template("index.html")
-
-#@app.route("/api/items")
-#def get_items():
- #   return jsonify([{"id": 1, "name": "Item One"}])
-
-#if __name__ == "__main__":
- #   app.run(debug=True)
