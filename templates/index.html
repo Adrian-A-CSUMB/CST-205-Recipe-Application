@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
 <body>
     <div class="icon">
@@ -28,5 +28,116 @@
     <div class="credits">
         <p> Collaborators: Athena Burciaga, Adrian Alonso, Rigoberto Rayon, Nico Sabal</p>
     </div>
+
+    <main class="container">
+        <h1>Recipe Finder</h1>
+
+        <form id="search-form">
+            <input
+                id="search-input"
+                type="text"
+                placeholder="Search for a meal..."
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <button id="random-button">Show Random Meal</button>
+
+        <p id="message"></p>
+        <section id="results"></section>
+    </main>
+
+    <script>
+        const form = document.getElementById("search-form");
+        const input = document.getElementById("search-input");
+        const results = document.getElementById("results");
+        const message = document.getElementById("message");
+        const randomButton = document.getElementById("random-button");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const searchTerm = input.value.trim();
+            if (!searchTerm) return;
+
+            message.textContent = "Searching...";
+            results.innerHTML = "";
+
+            const response = await fetch(
+                `/api/meals?search=${encodeURIComponent(searchTerm)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                message.textContent = data.error;
+                return;
+            }
+
+            displayMeals(data.meals || []);
+        });
+
+        randomButton.addEventListener("click", async function() {
+            message.textContent = "Loading random meal...";
+            results.innerHTML = "";
+
+            const response = await fetch("/api/random-meal");
+            const data = await response.json();
+
+            displayMeals(data.meals || []);
+        });
+
+        function displayMeals(meals) {
+            results.innerHTML = "";
+
+            if (meals.length === 0) {
+                message.textContent = "No meals found.";
+                return;
+            }
+
+            message.textContent = `${meals.length} meal(s) found.`;
+
+            meals.forEach(function(meal) {
+                const card = document.createElement("article");
+                card.className = "meal-card";
+
+                const image = document.createElement("img");
+                image.src = meal.strMealThumb;
+                image.alt = meal.strMeal;
+
+                const title = document.createElement("h2");
+                title.textContent = meal.strMeal;
+
+                const category = document.createElement("p");
+                category.textContent =
+                    `${meal.strCategory || "Unknown category"} | ${meal.strArea || "Unknown area"}`;
+
+                card.appendChild(image);
+                card.appendChild(title);
+                card.appendChild(category);
+                results.appendChild(card);
+            });
+        }
+    </script>
 </body>
 </html>
+
+
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>test</h1>
+    </div>
+</body>
+</html>
+-->
