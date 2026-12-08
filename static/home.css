@@ -1,0 +1,42 @@
+.container {
+    background-color: white;
+    position: absolute;
+    left: 7%;
+    Bottom: 44%;
+}
+
+.icon {
+    position: absolute;
+    right: 25%;
+    bottom: 50%;
+    width: 200px;
+    height: 200px;
+}
+
+.information {
+    font-size: 1.5em;
+}
+
+button {
+    background-color: lightskyblue;
+    font-size: large;
+    font-weight: bold;
+    border: none;
+    border-radius: 2px;
+    width: 150px;
+    height: 37px;
+}
+
+button a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.credits {
+    font-weight: bold;
+    position: absolute;
+    bottom: 0;
+    left: 7%;
+    font-size: small;
+}
