@@ -1,9 +1,14 @@
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, redirect, url_for, session, flash
 from urllib.request import urlopen
 from urllib.parse import urlencode
 import json
+import os
+
+import users
 
 app = Flask(__name__)
+# Needed so Flask can sign the session cookie that remembers who is logged in.
+app.secret_key = os.environ.get("SECRET_KEY", "cst205-dev-secret-change-me")
 
 THEMEALDB_URL = "https://www.themealdb.com/api/json/v1/1"
 
@@ -12,9 +17,46 @@ THEMEALDB_URL = "https://www.themealdb.com/api/json/v1/1"
 def home():
     return render_template("home.html")
 
-@app.route('/login')
+
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+
+        if users.check_login(username, password):
+            session["username"] = users.normalize(username)
+            return redirect(url_for("search"))
+
+        flash("Incorrect username or password.", "error")
+        return render_template("login.html", username=username)
+
     return render_template("login.html")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+        confirm = request.form.get("confirm_password", "")
+
+        error = users.create_user(username, password, confirm)
+        if error:
+            flash(error, "error")
+            return render_template("register.html", username=username)
+
+        flash("Account created! You can log in now.", "success")
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
+
+
+@app.route("/logout")
+def logout():
+    session.pop("username", None)
+    flash("You have been logged out.", "success")
+    return redirect(url_for("login"))
 
 @app.route('/search')
 def search():
