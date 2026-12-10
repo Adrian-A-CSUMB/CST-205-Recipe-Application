@@ -1,0 +1,120 @@
+/* Login + sign-up pages. Colors match the home page (lightskyblue buttons). */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f2f8fc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 36px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.auth-icon {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+h1 {
+    margin: 10px 0 4px;
+    font-size: 1.7em;
+}
+
+.subtitle {
+    margin: 0 0 20px;
+    color: #666;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 6px;
+}
+
+input {
+    font-size: 1em;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input:focus {
+    outline: none;
+    border-color: lightskyblue;
+    box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.35);
+}
+
+button {
+    margin-top: 4px;
+    height: 40px;
+    background-color: lightskyblue;
+    color: white;
+    font-size: large;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #5fb4e8;
+}
+
+.flash {
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    margin: 0 0 16px;
+}
+
+.flash.error {
+    background-color: #fdecea;
+    color: #a12622;
+}
+
+.flash.success {
+    background-color: #e8f6ec;
+    color: #1d6b34;
+}
+
+.switch {
+    margin: 14px 0 0;
+    font-size: 0.9em;
+}
+
+.switch + .switch {
+    margin-top: 6px;
+}
+
+.switch a {
+    color: #2a8fcf;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}

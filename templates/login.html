@@ -1,1 +1,38 @@
-<p>It worked</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | Recipe Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <main class="auth-card">
+        <img class="auth-icon" src="{{ url_for('static', filename='images/home_page_icon_01.png') }}" alt="Recipe Finder logo">
+        <h1>Welcome back</h1>
+        <p class="subtitle">Log in to see your saved recipes.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text"
+                   value="{{ username or '' }}" autocomplete="username" required autofocus>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
+
+            <button type="submit">Log In</button>
+        </form>
+
+        <p class="switch">Don't have an account? <a href="{{ url_for('register') }}">Sign up</a></p>
+        <p class="switch"><a href="{{ url_for('search') }}">Continue without logging in</a></p>
+        <p class="switch"><a href="{{ url_for('home') }}">&larr; Back to home</a></p>
+    </main>
+</body>
+</html>
