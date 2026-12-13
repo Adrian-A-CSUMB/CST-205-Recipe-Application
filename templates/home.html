@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipe Finder</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <div class="icon">
         <img src="{{ url_for('static', filename='images/home_page_icon_01.png')}}">
@@ -13,20 +15,25 @@
     <div class="container">
         <div class="information">
             <div class="label">
-                <h1>Find Recipes</h1>
+                <h1 class="title">Find Recipes</h1>
             </div>
             <div class="description">
-                <p>New recipes for you to try are a search away!</p>
+                <p>Recipe discovery made easy.</p>
             </div>
         </div>
         <div class="interactive">
-            <button>
-                <a href="{{ url_for('login') }}" class="login-link"> Login </a>
+            <button class="big-btn">
+                <a href="{{ url_for('login') }}" class="btn-link"> Login </a>
             </button>
+            <button class="big-btn">
+                <a href="{{ url_for('register') }}" class="btn-link"> Sign Up </a>
+            </button>
+            <p class="switch"><a href="{{ url_for('search') }}">Continue without logging in</a></p>
         </div>
     </div>
-    <div class="credits">
-        <p> Collaborators: Athena Burciaga, Adrian Alonso, Rigoberto Rayon, Nico Sabal</p>
+    <div class="footer">
+        <p>Athena Burciaga, Adrian Alonso, Rigoberto Rayon, Nico Sabal © 2026</p>
     </div>
 </body>
+
 </html>
