@@ -94,6 +94,33 @@ def get_random_meal():
     except Exception as error:
         return jsonify({"error": str(error)}), 500
 
+@app.route("/api/saved/<meal_id>", methods=["POST"])
+def save_meal(meal_id):
+    if "username" not in session:
+        return jsonify({"error": "Log in to save recipes."}), 401
+    if not meal_id.isdigit():
+        return jsonify({"error": "Invalid recipe."}), 400
+
+    users.save_recipe(session["username"], meal_id)
+    return jsonify({"saved": True})
+
+
+@app.route("/api/saved")
+def get_saved_meals():
+    if "username" not in session:
+        return jsonify({"error": "Log in to view saved recipes."}), 401
+
+    meals = []
+    try:
+        for meal_id in users.fetch_saved_recipes(session["username"]):
+            with urlopen(f"{THEMEALDB_URL}/lookup.php?i={meal_id}", timeout=10) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            meals.extend(data.get("meals") or [])
+    except Exception:
+        return jsonify({"error": "Could not load saved recipes."}), 500
+
+    return jsonify({"meals": meals})
+
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -1,3 +1,5 @@
+/* Index for displaying and saving recipes.  */
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,6 +21,7 @@
 
         <div class="search-actions">
             <button id="random-button" type="button" class="big-btn random-btn">Show Random Meal</button>
+            <button id="saved-button" type="button" class="big-btn random-btn">Saved Recipes</button>
         </div>
 
         <p id="message" class="status-message"></p>
@@ -95,9 +98,40 @@
                 card.appendChild(image);
                 card.appendChild(title);
                 card.appendChild(category);
+
+                /* Button for saving recipes*/
+                const saveButton = document.createElement("button");
+                saveButton.type = "button";
+                saveButton.className = "big-btn";
+                saveButton.textContent = "Save";
+                saveButton.addEventListener("click", async function () {
+                    const response = await fetch(`/api/saved/${meal.idMeal}`, { method: "POST" });
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        message.textContent = data.error;
+                        return;
+                    }
+                    saveButton.textContent = "Saved";
+                    saveButton.disabled = true;
+                });
+                card.appendChild(saveButton);
+
                 results.appendChild(card);
             });
         }
+
+        document.getElementById("saved-button").addEventListener("click", async function () {
+            results.innerHTML = "";
+            const response = await fetch("/api/saved");
+            const data = await response.json();
+
+            if (!response.ok) {
+                message.textContent = data.error;
+                return;
+            }
+            displayMeals(data.meals);
+        });
     </script>
 </body>
 
