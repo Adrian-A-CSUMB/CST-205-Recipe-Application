@@ -1,3 +1,5 @@
+/* Style sheet for application. Written by Nico. */
+
 @keyframes pageFadeIn {
     from {
         opacity: 0;
@@ -257,6 +259,7 @@ a:visited,
 
 .search-actions {
     display: flex;
+    gap: 12px;
     justify-content: center;
 }
 

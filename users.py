@@ -79,3 +79,19 @@ def check_login(username, password):
     if user is None:
         return False
     return check_password_hash(user["password_hash"], password)
+
+def save_recipe(username, recipe_id):
+    """Save a recipe ID to the user's saved_recipes list."""
+    users = load_users()
+    user = users.get(normalize(username))
+    if user is not None:
+        if recipe_id not in user["saved_recipes"]:
+            user["saved_recipes"].append(recipe_id)
+            save_users(users)
+
+def fetch_saved_recipes(username):
+    """Return the list of saved recipe IDs for the user."""
+    user = load_users().get(normalize(username))
+    if user is not None:
+        return user["saved_recipes"]
+    return []
